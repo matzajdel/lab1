@@ -35,10 +35,25 @@ document.addEventListener("DOMContentLoaded", () => {
   input2.addEventListener("input", handleInput2Change);
 
   const element3 = document.getElementById("ex3_element");
+
+  const container1 = document.getElementById("ex3_one");
   const container2 = document.getElementById("ex3_two");
+
+  element3.draggable = true;
 
   element3.addEventListener("dragstart", (event) => {
     event.dataTransfer.setData("text/plain", element3.id);
+  });
+
+  container1.addEventListener("dragover", (event) => {
+    event.preventDefault();
+  });
+
+  container1.addEventListener("drop", (event) => {
+    event.preventDefault();
+    const id = event.dataTransfer.getData("text/plain");
+    const draggedElement = document.getElementById(id);
+    container1.appendChild(draggedElement);
   });
 
   container2.addEventListener("dragover", (event) => {
